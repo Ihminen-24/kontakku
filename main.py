@@ -19,14 +19,16 @@ class KelolaKontak:
     def tambah_kontak(self,kontak):
         for kontakID in self.kontak_list:
             if kontak.kontak_id == kontakID.kontak_id:
-                return "tidak bisa ditambahkan ID tidak boleh sama"
+                return "tidak bisa ditambahkan, ID tidak boleh sama"
         self.kontak_list.append(kontak)
 
-    def hapus_kontak(self,kontak_id):
-        for kontak in self.kontak_list:
-            if kontak_id == kontak.kontak_id:
-                self.kontak_list.remove(kontak_id)
-
+    def hapus_kontak(self,kontak):
+        for kontakID in self.kontak_list:
+            if kontak.kontak_id == kontakID.kontak_id:
+                self.kontak_list.remove(kontakID)
+                return "Kontak berhasil dihapus"
+        return "ID tidak ditemukan"
+    
     def search_kontak(self, kontak_id):
         for kontak in self.kontak_list:
             if kontak_id == kontak.kontak_id:
@@ -42,3 +44,15 @@ class KelolaKontak:
 
 
 jasmine = Kontak("KN-001","Jasmine","085666554")
+samsudin = Kontak("KN-002","samsudin","08566757574")
+kontak = KelolaKontak()
+
+kontak.tambah_kontak(jasmine)
+kontak.display_kontak()
+kontak.tambah_kontak(samsudin)
+kontak.edit_kontak(jasmine,"Jasmin","0854343433322")
+#print(kontak.hapus_kontak(samsudin))
+#kontak.kontak_list(kontak_id)
+#print(kontak.hapus_kontak(jasmine))
+kontak.display_kontak()
+#kontak.kontak_list()
