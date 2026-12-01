@@ -1,3 +1,7 @@
+import database as db
+
+
+
 class Kontak:
 
     def __init__(self,kontak_id,nama_kontak,nomor_kontak):
@@ -16,16 +20,18 @@ class KelolaKontak:
     def __init__(self):
         self.kontak_list = []
 
-    def tambah_kontak(self,kontak):
+    def tambah_kontak(self,kontak,nama_kontak,nomor_kontak):
         for kontakID in self.kontak_list:
             if kontak.kontak_id == kontakID.kontak_id:
                 return "tidak bisa ditambahkan, ID tidak boleh sama"
         self.kontak_list.append(kontak)
+        db.masukkan_kontak(nama_kontak,nomor_kontak)
 
     def hapus_kontak(self,kontak):
         for kontakID in self.kontak_list:
             if kontak.kontak_id == kontakID.kontak_id:
                 self.kontak_list.remove(kontakID)
+                db.hapus_kontak(kontak.kontak_id)
                 return "Kontak berhasil dihapus"
         return "ID tidak ditemukan"
     

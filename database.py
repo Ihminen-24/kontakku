@@ -6,25 +6,43 @@ def connect_db():
     conn = sqlite3.connect(DB_NAME)
     return conn
 
-conn = connect_db()
-cur = conn.cursor()
+
 
 # Membuat Table untuk SQLite
-cur.execute("""CREATE TABLE IF NOT EXISTS kontak(kontak_id INTEGER PRIMARY KEY, nama_kontak TEXT, nomor_kontak TEXT)""") #Menulis Query SQLite di Python harus pake huruf KAPITAL
-conn.commit()
-conn.close()
+def buat_table():
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""CREATE TABLE IF NOT EXISTS kontak(kontak_id TEXT PRIMARY KEY, nama_kontak TEXT, nomor_kontak TEXT)""") #Menulis Query SQLite di Python harus pake huruf KAPITAL
+    conn.commit()
+    conn.close()
 
 # Tambahkan Kontak
-cur.execute("""INSERT INTO kontak(nama_kontak,nomor_kontak)VALUES(?,?)""",(nama_kontak,nomor_kontak))
-conn.commit()
-conn.close()
+def masukkan_kontak(nama_kontak,nomor_kontak):
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""INSERT INTO kontak(nama_kontak,nomor_kontak)VALUES(?,?)""", (nama_kontak,nomor_kontak))
+    conn.commit()
+    conn.close()
 
 # Hapus Kontak
-cur.execute("""DELETE FROM kontak WHERE ID = ?""",(kontak_id))
-conn.commit()
-conn.close()
+def hapus_kontak(kontak_id):
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""DELETE FROM kontak WHERE kontak_id = ?""",(kontak_id))
+    conn.commit()
+    conn.close()
+
 
 # Edit Kontak
-cur.execute("""UPDATE kontak SET nama_kontak = ?, nomor_kontak = ? WHERE ID = ?""", (nama_kontak_new,nomor_kontak_new,kontak_id))
-conn.commit()
-conn.close()
+def edit_kontak(nama_kontak_new,nomor_kontak_new,kontak_id):
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""UPDATE kontak SET nama_kontak = ?, nomor_kontak = ? WHERE kontak_id = ?""", (nama_kontak_new,nomor_kontak_new,kontak_id))
+    conn.commit()
+    conn.close()
+
+# Search Kontak
+def search_kontak(kontak_id):
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""SELECT kontak_id, nama_kontak, nomor_kontak FROM kontak""")
