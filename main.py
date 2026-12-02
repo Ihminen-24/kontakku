@@ -1,3 +1,5 @@
+from unittest import result
+
 import database as db
 
 
@@ -20,12 +22,14 @@ class KelolaKontak:
     def __init__(self):
         self.kontak_list = []
 
-    def tambah_kontak(self,kontak,nama_kontak,nomor_kontak):
+    def tambah_kontak(self,kontak):
         for kontakID in self.kontak_list:
             if kontak.kontak_id == kontakID.kontak_id:
                 return "tidak bisa ditambahkan, ID tidak boleh sama"
+        db.masukkan_kontak(kontak.kontak_id,kontak.nama_kontak,kontak.nomor_kontak)
         self.kontak_list.append(kontak)
-        db.masukkan_kontak(nama_kontak,nomor_kontak)
+        return "Kontak telah ditambahkan"
+
 
     def hapus_kontak(self,kontak):
         for kontakID in self.kontak_list:
@@ -35,10 +39,10 @@ class KelolaKontak:
                 return "Kontak berhasil dihapus"
         return "ID tidak ditemukan"
     
-    def search_kontak(self, kontak_id):
-        for kontak in self.kontak_list:
-            if kontak_id == kontak.kontak_id:
-                return kontak
+    def search_kontak(self,kontak_id):
+        result = db.search_kontak(kontak_id)
+        if result is not None:
+            return result
 
     def edit_kontak(self,kontak,nama_kontak_new,nomor_kontak_new):
         kontak.nama_kontak = nama_kontak_new
