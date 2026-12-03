@@ -27,8 +27,15 @@ def masukkan_kontak(kontak_id,nama_kontak,nomor_kontak):
 def generate_id():
     conn = connect_db()
     cur = conn.cursor()
-    cur.execute("""SELECT kontak_id FROM kontak WHERE kontak_id = ? ORDER BY CAST (SUBSTR(kontak_id,4)) DESC LIMIT 1""")
-    conn
+    cur.execute("""SELECT kontak_id FROM kontak ORDER BY CAST (SUBSTR(kontak_id,4)as INTEGER) DESC LIMIT 1""")
+    result = cur.fetchone()
+    conn.close()
+    if result is None:
+        next_id = 1
+    else:
+        next_id = result[0][3:]
+        next_id = int(next_id)+1
+    return f"KN-{next_id:03d}"
 
 # Hapus Kontak
 def hapus_kontak(kontak_id):
