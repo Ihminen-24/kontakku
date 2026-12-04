@@ -47,7 +47,7 @@ def hapus_kontak(kontak_id):
 
 
 # Edit Kontak
-def edit_kontak(nama_kontak_new,nomor_kontak_new,kontak_id):
+def edit_kontak(kontak_id,nama_kontak_new,nomor_kontak_new):
     conn = connect_db()
     cur = conn.cursor()
     cur.execute("""UPDATE kontak SET nama_kontak = ?, nomor_kontak = ? WHERE kontak_id = ?""", (nama_kontak_new,nomor_kontak_new,kontak_id))

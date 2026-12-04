@@ -6,8 +6,8 @@ import database as db
 
 class Kontak:
 
-    def __init__(self,kontak_id,nama_kontak,nomor_kontak):
-        self.kontak_id = kontak_id
+    def __init__(self,nama_kontak,nomor_kontak):
+        self.kontak_id = db.generate_id()
         self.nama_kontak = nama_kontak
         self.nomor_kontak = nomor_kontak
 
@@ -23,21 +23,15 @@ class KelolaKontak:
         self.kontak_list = []
 
     def tambah_kontak(self,kontak):
-        for kontakID in self.kontak_list:
-            if kontak.kontak_id == kontakID.kontak_id:
-                return "tidak bisa ditambahkan, ID tidak boleh sama"
         db.masukkan_kontak(kontak.kontak_id,kontak.nama_kontak,kontak.nomor_kontak)
         self.kontak_list.append(kontak)
         return "Kontak telah ditambahkan"
 
 
     def hapus_kontak(self,kontak):
-        for kontakID in self.kontak_list:
-            if kontak.kontak_id == kontakID.kontak_id:
-                self.kontak_list.remove(kontakID)
-                db.hapus_kontak(kontak.kontak_id)
-                return "Kontak berhasil dihapus"
-        return "ID tidak ditemukan"
+        db.hapus_kontak(kontak.kontak_id)
+        self.kontak_list.remove(kontak)
+        return "Kontak berhasil dihapus"
     
     def search_kontak(self,kontak_id):
         result = db.search_kontak(kontak_id)
@@ -53,8 +47,8 @@ class KelolaKontak:
             kontak.lihat_kontak()
 
 
-jasmine = Kontak("KN-001","Jasmine","085666554")
-samsudin = Kontak("KN-002","samsudin","08566757574")
+jasmine = Kontak("Jasmine","085666554")
+samsudin = Kontak("samsudin","08566757574")
 kontak = KelolaKontak()
 
 kontak.tambah_kontak(jasmine)
