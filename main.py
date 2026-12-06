@@ -9,10 +9,14 @@ db.buat_table()
 
 class Kontak:
 
-    def __init__(self,nama_kontak,nomor_kontak):
-        self.kontak_id = db.generate_id()
+    def __init__(self,kontak_id,nama_kontak,nomor_kontak):
+        self.kontak_id = kontak_id
+        if self.kontak_id is None:
+            self.kontak_id = db.generate_id()
+        
         self.nama_kontak = nama_kontak
         self.nomor_kontak = nomor_kontak
+        
 
     def lihat_kontak(self):
         print(self.kontak_id)
@@ -58,8 +62,9 @@ class KelolaKontak:
             return "Kontak gagal diganti"
 
     def display_kontak(self):
-        for kontak in self.kontak_list:
-            kontak.lihat_kontak()
+        kontak_display = db.show_kontak()
+        for kontak in kontak_display:
+            kontak.lihat_kontak(kontak[1])
 
 
 jasmine = Kontak("Jasmine","085666554")

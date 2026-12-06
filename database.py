@@ -67,7 +67,7 @@ def edit_kontak(kontak_id,nama_kontak_new,nomor_kontak_new):
     conn.close()
     return kontak_baru
 
-def refresh_kontak():
+def show_kontak():
     conn = connect_db()
     cur = conn.cursor()
     cur.execute("""SELECT kontak_id, nama_kontak, nomor_kontak FROM kontak ORDER BY nama_kontak ASC""")
