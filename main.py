@@ -1,8 +1,11 @@
-from unittest import result
+import logging
 
 import database as db
 
+logger = logging.getLogger(__name__)
 
+# Initialisasi Database
+db.buat_table()
 
 class Kontak:
 
@@ -22,6 +25,7 @@ class KelolaKontak:
     def __init__(self):
         self.kontak_list = []
 
+
     def tambah_kontak(self,kontak):
         db.masukkan_kontak(kontak.kontak_id,kontak.nama_kontak,kontak.nomor_kontak)
         self.kontak_list.append(kontak)
@@ -29,18 +33,29 @@ class KelolaKontak:
 
 
     def hapus_kontak(self,kontak):
-        db.hapus_kontak(kontak.kontak_id)
-        self.kontak_list.remove(kontak)
-        return "Kontak berhasil dihapus"
-    
+        hasil = db.hapus_kontak(kontak.kontak_id)
+        if hasil >= 1:
+            try:
+                self.kontak_list.remove(kontak)
+            except ValueError:
+                logger.warning("kontak_id di list tidak ditemukan")
+            return "Kontak berhasil dihapus"
+        elif hasil == 0:
+            return "ID tidak ditemukan"
+
     def search_kontak(self,kontak_id):
         result = db.search_kontak(kontak_id)
         if result is not None:
             return result
 
     def edit_kontak(self,kontak,nama_kontak_new,nomor_kontak_new):
-        kontak.nama_kontak = nama_kontak_new
-        kontak.nomor_kontak = nomor_kontak_new
+        kontak_baru = db.edit_kontak(kontak.kontak_id,nama_kontak_new,nomor_kontak_new)
+        if kontak_baru == 1:
+            kontak.nama_kontak = nama_kontak_new
+            kontak.nomor_kontak = nomor_kontak_new
+            return "Kontak Berhasil diganti"
+        elif kontak_baru == 0:
+            return "Kontak gagal diganti"
 
     def display_kontak(self):
         for kontak in self.kontak_list:

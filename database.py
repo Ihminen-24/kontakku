@@ -12,7 +12,7 @@ def connect_db():
 def buat_table():
     conn = connect_db()
     cur = conn.cursor()
-    cur.execute("""CREATE TABLE IF NOT EXISTS kontak(kontak_id INTEGER PRIMARY KEY, nama_kontak TEXT, nomor_kontak TEXT)""") #Menulis Query SQLite di Python harus pake huruf KAPITAL
+    cur.execute("""CREATE TABLE IF NOT EXISTS kontak(kontak_id TEXT PRIMARY KEY, nama_kontak TEXT, nomor_kontak TEXT)""")
     conn.commit()
     conn.close()
 
@@ -41,18 +41,12 @@ def generate_id():
 def hapus_kontak(kontak_id):
     conn = connect_db()
     cur = conn.cursor()
-    cur.execute("""DELETE FROM kontak WHERE kontak_id = ?""",(kontak_id))
+    cur.execute("""DELETE FROM kontak WHERE kontak_id = ?""",(kontak_id,))
+    hasil = cur.rowcount
     conn.commit()
     conn.close()
+    return hasil
 
-
-# Edit Kontak
-def edit_kontak(kontak_id,nama_kontak_new,nomor_kontak_new):
-    conn = connect_db()
-    cur = conn.cursor()
-    cur.execute("""UPDATE kontak SET nama_kontak = ?, nomor_kontak = ? WHERE kontak_id = ?""", (nama_kontak_new,nomor_kontak_new,kontak_id))
-    conn.commit()
-    conn.close()
 
 # Search Kontak
 def search_kontak(kontak_id):
@@ -62,3 +56,21 @@ def search_kontak(kontak_id):
     result = cur.fetchone()
     conn.close()
     return result
+
+# Edit Kontak
+def edit_kontak(kontak_id,nama_kontak_new,nomor_kontak_new):
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""UPDATE kontak SET nama_kontak = ?, nomor_kontak = ? WHERE kontak_id = ?""", (nama_kontak_new,nomor_kontak_new,kontak_id))
+    kontak_baru = cur.rowcount
+    conn.commit()
+    conn.close()
+    return kontak_baru
+
+def refresh_kontak():
+    conn = connect_db()
+    cur = conn.cursor()
+    cur.execute("""SELECT kontak_id, nama_kontak, nomor_kontak FROM kontak ORDER BY nama_kontak ASC""")
+    kontak_display = cur.fetchall()
+    conn.close()
+    return kontak_display
