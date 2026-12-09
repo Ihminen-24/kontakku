@@ -64,19 +64,7 @@ class KelolaKontak:
     def display_kontak(self):
         kontak_display = db.show_kontak()
         for kontak in kontak_display:
-            kontak.lihat_kontak(kontak[1])
+            display = Kontak(kontak[0],kontak[1],kontak[2])
+            display.lihat_kontak()
 
 
-jasmine = Kontak("Jasmine","085666554")
-samsudin = Kontak("samsudin","08566757574")
-kontak = KelolaKontak()
-
-kontak.tambah_kontak(jasmine)
-kontak.display_kontak()
-kontak.tambah_kontak(samsudin)
-kontak.edit_kontak(jasmine,"Jasmin","0854343433322")
-#print(kontak.hapus_kontak(samsudin))
-#kontak.kontak_list(kontak_id)
-#print(kontak.hapus_kontak(jasmine))
-kontak.display_kontak()
-#kontak.kontak_list()
