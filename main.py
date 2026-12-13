@@ -66,5 +66,6 @@ class KelolaKontak:
         for kontak in kontak_display:
             display = Kontak(kontak[0],kontak[1],kontak[2])
             display.lihat_kontak()
+        return kontak_display
 
 
