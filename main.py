@@ -36,14 +36,13 @@ class KelolaKontak:
         return "Kontak telah ditambahkan"
 
 
-    def hapus_kontak(self,kontak):
-        hasil = db.hapus_kontak(kontak.kontak_id)
+    def hapus_kontak(self,kontak_id):
+        hasil = db.hapus_kontak(kontak_id)
         if hasil >= 1:
-            try:
-                self.kontak_list.remove(kontak)
-            except ValueError:
-                logger.warning("kontak_id di list tidak ditemukan")
-            return "Kontak berhasil dihapus"
+            for kontak in self.kontak_list:
+                if kontak_id == kontak.kontak_id:
+                    self.kontak_list.remove(kontak)
+                    break
         elif hasil == 0:
             return "ID tidak ditemukan"
 

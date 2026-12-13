@@ -3,6 +3,7 @@ from tkinter import ttk
 import customtkinter as ctk
 
 import main as mn
+from CTkMessagebox import CTkMessagebox
 
 ctk.set_appearance_mode("Light")
 class App(ctk.CTk):
@@ -41,6 +42,9 @@ class App(ctk.CTk):
         self.button_TambahKontak.grid(row = 4, column =0, pady = 5, padx = 10)
         self.button_Refresh = ctk.CTkButton(self.frame_form,command=self.refresh_kontak, text = "Refresh")
         self.button_Refresh.grid(row=5,column=0, pady= 5, padx = 10)
+        self.button_HapusKontak = ctk.CTkButton(self.frame_form, command=self.hapus_kontak, text="Hapus Kontak")
+        self.button_HapusKontak.grid(row=6,column=0, pady= 5, padx = 10)
+        print("GUI VERSI TERBARU")
 
 
     def tambah_kontak(self):
@@ -61,6 +65,24 @@ class App(ctk.CTk):
         kontak_baru = kontak_show
         for kontak in kontak_baru:
             self.table.insert('','end', iid=kontak[0], values=(kontak[0],kontak[1],kontak[2]))
+
+    def hapus_kontak(self):
+        print("METHOD HAPUS DIPANGGIL")
+        kontak_terpilih = self.table.selection()
+
+        if not kontak_terpilih:
+            CTkMessagebox(title="Warning", message="Pilih Kontak yang ingin dihapus")
+            return
+
+        penghapusan = self.kelolakontak.hapus_kontak(kontak_terpilih[0])
+        print(repr(penghapusan))
+        
+        if penghapusan == "Kontak berhasil dihapus":
+            self.refresh_kontak()
+            CTkMessagebox(title="Sukses", message="Kontak berhasil dihapus")
+        else:
+            CTkMessagebox(title="Gagal", message="Kontak tidak berhasil dihapus")
+            
 
 
 
