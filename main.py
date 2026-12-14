@@ -36,29 +36,21 @@ class KelolaKontak:
         return "Kontak telah ditambahkan"
 
 
-    def hapus_kontak(self,kontak_id):
+    def hapus_kontak(self,kontak_id) -> int:
         hasil = db.hapus_kontak(kontak_id)
         if hasil >= 1:
             for kontak in self.kontak_list:
                 if kontak_id == kontak.kontak_id:
                     self.kontak_list.remove(kontak)
                     break
-        elif hasil == 0:
-            return "ID tidak ditemukan"
+        return hasil
 
-    def search_kontak(self,kontak_id):
-        result = db.search_kontak(kontak_id)
-        if result is not None:
-            return result
+    def search_kontak(self,kata_kunci):
+        hasil = db.search_kontak(kata_kunci)
+        return hasil
 
-    def edit_kontak(self,kontak,nama_kontak_new,nomor_kontak_new):
-        kontak_baru = db.edit_kontak(kontak.kontak_id,nama_kontak_new,nomor_kontak_new)
-        if kontak_baru == 1:
-            kontak.nama_kontak = nama_kontak_new
-            kontak.nomor_kontak = nomor_kontak_new
-            return "Kontak Berhasil diganti"
-        elif kontak_baru == 0:
-            return "Kontak gagal diganti"
+    def edit_kontak(self,id_kontak,nama_kontak_baru,nomor_kontak_baru):
+        return db.edit_kontak(id_kontak,nama_kontak_baru,nomor_kontak_baru)
 
     def display_kontak(self):
         kontak_display = db.show_kontak()

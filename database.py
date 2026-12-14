@@ -38,7 +38,7 @@ def generate_id():
     return f"KN-{next_id:03d}"
 
 # Hapus Kontak
-def hapus_kontak(kontak_id):
+def hapus_kontak(kontak_id)-> int:
     conn = connect_db()
     cur = conn.cursor()
     cur.execute("""DELETE FROM kontak WHERE kontak_id = ?""",(kontak_id,))
@@ -49,11 +49,18 @@ def hapus_kontak(kontak_id):
 
 
 # Search Kontak
-def search_kontak(kontak_id):
+def search_kontak(kata_kunci):
     conn = connect_db()
     cur = conn.cursor()
-    cur.execute("""SELECT kontak_id, nama_kontak, nomor_kontak FROM kontak WHERE kontak_id =?""",(kontak_id,))
-    result = cur.fetchone()
+    pola = f"%{kata_kunci}%"
+    cur.execute("""
+        SELECT kontak_id, nama_kontak, nomor_kontak
+        FROM kontak
+        WHERE kontak_id LIKE ?
+        OR nama_kontak LIKE ?
+        OR nomor_kontak LIKE ?
+    """, (pola, pola, pola))
+    result = cur.fetchall()
     conn.close()
     return result
 
